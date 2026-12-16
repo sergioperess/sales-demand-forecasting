@@ -342,7 +342,57 @@ Time series visualization provides an initial foundation for identifying:
 
 Further temporal analysis will be conducted during the next development stages.
 
-## 9. Key Findings
+## 9. Data Cleaning and Quality Validation
+
+### 9.1. Validation Methodology
+
+The data preparation stage evaluated completeness, uniqueness, validity, and consistency using Pandas. The expected business key is the combination of `date`, `store_nbr`, and `family`.
+
+The assessment compared quality indicators before and after cleaning to verify that the process preserved historical sales information.
+
+### 9.2. Data Quality Summary
+
+| Quality metric | Before cleaning | After cleaning | Difference |
+|---|---:|---:|---:|
+| Total records | 3,000,888 | 3,000,888 | 0 |
+| Missing values | 0 | 0 | 0 |
+| Exact duplicate records | 0 | 0 | 0 |
+| Duplicate business keys | 0 | 0 | 0 |
+| Negative sales | 0 | 0 | 0 |
+| Negative promotions | 0 | 0 | 0 |
+| Invalid dates | 0 | 0 | 0 |
+| Invalid store identifiers | 0 | 0 | 0 |
+| Empty product families | 0 | 0 | 0 |
+| Zero sales records | 939,130 | 939,130 | 0 |
+| Total sales volume | 1,073,644,952.20 | 1,073,644,952.20 | 0.00 |
+
+### 9.3. Cleaning Decisions and Findings
+
+- All 3,000,888 records were preserved.
+- No inconsistencies were identified by the reported integrity checks; no imputation or record removal was required for those conditions.
+- The business key was unique across the evaluated dataset.
+- Zero-sales observations account for approximately 31.30% of all records and were preserved as observed outcomes, not treated as missing values.
+- The aggregate historical sales volume remained unchanged. This measure is not financial revenue and may combine different sales units.
+
+Potential explanations for zero sales include intermittent demand, inventory unavailability, and store operating conditions. These hypotheses require further investigation.
+
+### 9.4. Outlier and Promotional Analysis
+
+The proposed analysis compares global IQR thresholds with product-family-specific thresholds. Family thresholds are joined to sales records using a many-to-one merge on `family`. Potential outliers are flagged using the lower and upper bounds Q1 - 1.5 × IQR and Q3 + 1.5 × IQR.
+
+Families with zero IQR require special attention because sparse sales distributions can cause legitimate positive observations to be flagged. Outliers should not be automatically removed without evidence of data errors.
+
+Promotional analysis compares outlier frequencies for observations with and without promotions. Association does not establish causality.
+
+Quantitative results for the IQR comparison, promotional analysis, and zero-IQR families are pending confirmation.
+
+### 9.5. Data Leakage Prevention and Preservation
+
+Full-history statistical thresholds are exploratory only. Any preprocessing parameters used for modeling must be fitted on training data and applied to validation and test data without refitting. Target-derived indicators must not be used as predictors when unavailable at forecast time.
+
+The raw dataset must remain unchanged. The intended processed output is `data/processed/train_clean.csv`; export remains to be confirmed. Raw and processed data should remain excluded from Git version control.
+
+## 10. Key Findings
 
 The exploratory analysis has provided the following preliminary insights:
 
@@ -354,9 +404,12 @@ The exploratory analysis has provided the following preliminary insights:
 6. Outlier identification requires business context and should not automatically lead to data removal.
 7. Promotional activity represents a relevant candidate for predictive feature development, although its causal effect has not been established.
 
+8. All reported integrity checks returned zero inconsistencies, and all records and aggregate sales volume were preserved.
+9. Zero-sales observations represent approximately 31.30% of the dataset.
+
 These findings will guide future preprocessing, feature engineering, and model evaluation decisions.
 
-## 10. Machine Learning Implications
+## 11. Machine Learning Implications
 
 The exploratory analysis identified several considerations for future model development.
 
@@ -372,7 +425,7 @@ The exploratory analysis identified several considerations for future model deve
 
 All modeling decisions will be evaluated through appropriate temporal validation.
 
-## 11. Planned Machine Learning Models
+## 12. Planned Machine Learning Models
 
 The following approaches are planned for implementation and comparison:
 
@@ -392,7 +445,7 @@ The objective is to compare model performance and understand the advantages, lim
 
 No final model has been selected at this stage.
 
-## 12. Evaluation Metrics
+## 13. Evaluation Metrics
 
 The project will evaluate forecasting performance using:
 
@@ -408,7 +461,7 @@ MAPE requires particular caution because the dataset contains zero-sales observa
 
 Model evaluation will also consider performance across different stores and product families.
 
-## 13. Expected Deliverables
+## 14. Expected Deliverables
 
 - Exploratory Data Analysis notebook;
 - Data quality assessment;
@@ -421,7 +474,7 @@ Model evaluation will also consider performance across different stores and prod
 - Dockerized application;
 - Technical documentation.
 
-## 14. Development Progress
+## 15. Development Progress
 
 ### Week 1 — Data Understanding and Exploration
 
@@ -451,9 +504,20 @@ Model evaluation will also consider performance across different stores and prod
 - [x] Documented preliminary findings.
 - [x] Completed the second Git commit.
 
+#### Day 3 — December 16, 2026 (In Progress)
+
+- [x] Compared data quality indicators before and after cleaning.
+- [x] Confirmed zero inconsistencies across the reported integrity checks.
+- [x] Confirmed preservation of record count, zero-sales count, and aggregate sales volume.
+- [x] Documented the confirmed validation results.
+- [ ] Confirm global and family-specific IQR comparison results.
+- [ ] Confirm promotional analysis and zero-IQR findings.
+- [ ] Confirm processed dataset export and final notebook validation.
+- [ ] Confirm third Git commit and study session completion.
+
 #### Upcoming Activities
 
-- [ ] Data cleaning and preprocessing.
+- [ ] Finalize data cleaning and preprocessing documentation.
 - [ ] Trend and seasonality analysis.
 - [ ] Exploratory analysis consolidation.
 - [ ] Feature engineering.
@@ -464,20 +528,20 @@ Model evaluation will also consider performance across different stores and prod
 - [ ] Dashboard development.
 - [ ] Deployment.
 
-## 15. Project Status
+## 16. Project Status
 
 | Indicator | Status |
 |---|---|
 | Project start | December 14, 2026 |
-| Last update | December 15, 2026 |
-| Current phase | Exploratory Data Analysis |
-| Study sessions completed | 2 |
-| Development hours completed | 6 |
+| Last update | December 16, 2026 |
+| Current phase | Data Cleaning and Quality Validation |
+| Study sessions completed | 2 (Day 3 in progress) |
+| Development hours completed | 6 confirmed |
 | Planned project hours | 60 |
 | Machine Learning models | Not trained yet |
 | Overall status | In development |
 
-## 16. References
+## 17. References
 
 - Kaggle — Store Sales Time Series Forecasting
   https://www.kaggle.com/competitions/store-sales-time-series-forecasting
@@ -497,7 +561,7 @@ Model evaluation will also consider performance across different stores and prod
 - Forecasting: Principles and Practice
   https://otexts.com/fpp3/
 
-## 17. Author
+## 18. Author
 
 **Sérgio Luiz Camargo Peres**
 
