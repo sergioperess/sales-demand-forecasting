@@ -116,7 +116,9 @@ sales-demand-forecasting/
 │   └── processed/
 │
 ├── notebooks/
-│   └── 01_data_exploration.ipynb
+│   ├── 01_data_exploration.ipynb
+│   ├── 02_data_cleaning.ipynb
+│   └── 03_time_series_analysis.ipynb  # in development
 │
 ├── src/
 ├── models/
@@ -390,9 +392,70 @@ Quantitative results for the IQR comparison, promotional analysis, and zero-IQR 
 
 Full-history statistical thresholds are exploratory only. Any preprocessing parameters used for modeling must be fitted on training data and applied to validation and test data without refitting. Target-derived indicators must not be used as predictors when unavailable at forecast time.
 
-The raw dataset must remain unchanged. The intended processed output is `data/processed/train_clean.csv`; export remains to be confirmed. Raw and processed data should remain excluded from Git version control.
+The raw dataset must remain unchanged. The intended processed output is `data/processed/train_clean.csv`; the final validation and export where applicable were reported complete; the exact output file has not been independently verified. Raw and processed data should remain excluded from Git version control.
 
-## 10. Key Findings
+## 10. Time Series Analysis
+
+### 10.1. Objective and Temporal Data Validation
+
+This stage investigates trends, seasonality, temporal dependence, and differences between store-product-family series. Analyses are designed to use the development period (`df_dev`), preserving the final chronological holdout. If no cutoff has already been established, the proposed holdout is the last 15 calendar days.
+
+Calendar coverage is checked using a daily date range and the observed dates. Missing dates are distinguished from recorded zero sales; neither is automatically imputed. Daily record counts are examined to identify changes in coverage.
+
+### 10.2. Daily Sales Evolution and Moving Averages
+
+Daily recorded sales are aggregated using `groupby`, `sum(min_count=1)`, and `asfreq("D")`. The aggregate may combine different sales units and should not be interpreted as revenue.
+
+Trailing moving averages with 7- and 28-day windows are used to investigate short-term fluctuations and longer-term trends. Complete windows are required; missing dates are investigated rather than filled solely for visualization.
+
+### 10.3. Weekly and Monthly Seasonality
+
+Weekly analysis compares mean, median, standard deviation, and observed day counts by weekday. Monthly analysis compares total sales, average daily sales, and observed days by year and month. Recurring patterns should be distinguished from long-term growth and incomplete months.
+
+### 10.4. Store and Product Family Analysis
+
+Store 1 and the product families `GROCERY I` and `BEAUTY` are the selected illustrative segments. The comparison uses daily series, 28-day moving averages, weekday profiles normalized by each family's mean weekday value, zero-sales frequency, and relative variability.
+
+Zero-sales frequency uses observed days as its denominator, excluding missing observations. The coefficient of variation (standard deviation divided by mean, multiplied by 100) supports comparisons across different scales, but is unstable when the mean is near zero.
+
+### 10.5. Autocorrelation
+
+Autocorrelation is evaluated for lags 1 through 28 on aggregate daily sales and the selected `GROCERY I` segment. Peaks at multiples of seven relative to neighboring lags may suggest weekly seasonality. Persistent high correlations may also reflect trend; autocorrelation alone does not establish predictability.
+
+### 10.6. Data Leakage Prevention
+
+Descriptive moving averages may include the current observation. Predictive features for one-step-ahead forecasting must exclude the target day's sales:
+
+```python
+# Descriptive analysis
+sales.rolling(7).mean()
+
+# One-step-ahead predictive feature
+sales.shift(1).rolling(7).mean()
+```
+
+At store-family level, shifts and rolling calculations must be performed within each series. Multi-step forecasts must only use information available at the forecast origin.
+
+### 10.7. Results Pending Confirmation
+
+| Indicator | Result |
+|---|---|
+| Missing calendar dates | Pending |
+| Long-term sales trend | Pending |
+| Highest and lowest average sales weekdays | Pending |
+| Recurring monthly patterns | Pending |
+| Aggregate autocorrelation at lags 7 and 28 | Pending |
+| Segment autocorrelation at lags 7 and 28 | Pending |
+| Zero-sales frequency by selected family | Pending |
+| Coefficient of variation by selected family | Pending |
+
+The numerical outputs and plots have not yet been supplied for documentation. No empirical conclusions about temporal patterns are asserted at this stage.
+
+### 10.8. Machine Learning Implications
+
+Weekly seasonality, if confirmed, motivates a Seasonal Naive baseline and candidate weekly lag features. Trends motivate investigation of temporal predictors, while differences between segments motivate segment-level evaluation. Intermittent sales require careful baseline and metric selection. These are modeling hypotheses to be tested using temporal validation, not final model choices.
+
+## 11. Key Findings
 
 The exploratory analysis has provided the following preliminary insights:
 
@@ -409,7 +472,7 @@ The exploratory analysis has provided the following preliminary insights:
 
 These findings will guide future preprocessing, feature engineering, and model evaluation decisions.
 
-## 11. Machine Learning Implications
+## 12. Machine Learning Implications
 
 The exploratory analysis identified several considerations for future model development.
 
@@ -425,7 +488,7 @@ The exploratory analysis identified several considerations for future model deve
 
 All modeling decisions will be evaluated through appropriate temporal validation.
 
-## 12. Planned Machine Learning Models
+## 13. Planned Machine Learning Models
 
 The following approaches are planned for implementation and comparison:
 
@@ -445,7 +508,7 @@ The objective is to compare model performance and understand the advantages, lim
 
 No final model has been selected at this stage.
 
-## 13. Evaluation Metrics
+## 14. Evaluation Metrics
 
 The project will evaluate forecasting performance using:
 
@@ -461,7 +524,7 @@ MAPE requires particular caution because the dataset contains zero-sales observa
 
 Model evaluation will also consider performance across different stores and product families.
 
-## 14. Expected Deliverables
+## 15. Expected Deliverables
 
 - Exploratory Data Analysis notebook;
 - Data quality assessment;
@@ -474,7 +537,7 @@ Model evaluation will also consider performance across different stores and prod
 - Dockerized application;
 - Technical documentation.
 
-## 15. Development Progress
+## 16. Development Progress
 
 ### Week 1 — Data Understanding and Exploration
 
@@ -504,20 +567,29 @@ Model evaluation will also consider performance across different stores and prod
 - [x] Documented preliminary findings.
 - [x] Completed the second Git commit.
 
-#### Day 3 — December 16, 2026 (In Progress)
+#### Day 3 — December 16, 2026 (Completed)
 
-- [x] Compared data quality indicators before and after cleaning.
-- [x] Confirmed zero inconsistencies across the reported integrity checks.
-- [x] Confirmed preservation of record count, zero-sales count, and aggregate sales volume.
-- [x] Documented the confirmed validation results.
-- [ ] Confirm global and family-specific IQR comparison results.
-- [ ] Confirm promotional analysis and zero-IQR findings.
-- [ ] Confirm processed dataset export and final notebook validation.
-- [ ] Confirm third Git commit and study session completion.
+- [x] Studied data quality dimensions, missing-value treatment, and data leakage.
+- [x] Audited the dataset and constructed the quality report.
+- [x] Validated duplicates and business rules.
+- [x] Investigated global and family-specific outliers.
+- [x] Validated the final dataset and exported where applicable.
+- [x] Updated documentation and completed the third Git commit.
+
+Completion and 180 minutes of study were reported by the author. Detailed outlier and promotion results remain pending documentation.
+
+#### Day 4 — December 17, 2026 (In Progress)
+
+- [ ] Confirm temporal coverage and daily sales analysis.
+- [ ] Confirm trend and weekly/monthly seasonality results.
+- [ ] Confirm segment comparison and autocorrelation results.
+- [x] Prepare time series analysis documentation structure.
+- [ ] Record at least five evidence-based findings.
+- [ ] Confirm fourth Git commit and session completion.
 
 #### Upcoming Activities
 
-- [ ] Finalize data cleaning and preprocessing documentation.
+- [ ] Add outstanding quantitative outlier and promotional analysis results.
 - [ ] Trend and seasonality analysis.
 - [ ] Exploratory analysis consolidation.
 - [ ] Feature engineering.
@@ -528,20 +600,20 @@ Model evaluation will also consider performance across different stores and prod
 - [ ] Dashboard development.
 - [ ] Deployment.
 
-## 16. Project Status
+## 17. Project Status
 
 | Indicator | Status |
 |---|---|
 | Project start | December 14, 2026 |
-| Last update | December 16, 2026 |
-| Current phase | Data Cleaning and Quality Validation |
-| Study sessions completed | 2 (Day 3 in progress) |
-| Development hours completed | 6 confirmed |
+| Last update | December 17, 2026 |
+| Current phase | Time Series Analysis |
+| Study sessions completed | 3 (Day 4 in progress) |
+| Development hours completed | 9 confirmed |
 | Planned project hours | 60 |
 | Machine Learning models | Not trained yet |
 | Overall status | In development |
 
-## 17. References
+## 18. References
 
 - Kaggle — Store Sales Time Series Forecasting
   https://www.kaggle.com/competitions/store-sales-time-series-forecasting
@@ -561,7 +633,7 @@ Model evaluation will also consider performance across different stores and prod
 - Forecasting: Principles and Practice
   https://otexts.com/fpp3/
 
-## 18. Author
+## 19. Author
 
 **Sérgio Luiz Camargo Peres**
 
