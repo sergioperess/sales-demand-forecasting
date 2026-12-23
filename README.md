@@ -587,6 +587,9 @@ Completion and 180 minutes of study were reported by the author. Detailed outlie
 - [ ] Record at least five evidence-based findings.
 - [ ] Confirm fourth Git commit and session completion.
 
+
+- [06 — Feature Engineering](docs/06_feature_engineering.md): calendar predictors, historical features, availability checks and leakage prevention.
+
 #### Upcoming Activities
 
 - [ ] Add outstanding quantitative outlier and promotional analysis results.
