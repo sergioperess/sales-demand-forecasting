@@ -590,6 +590,8 @@ Completion and 180 minutes of study were reported by the author. Detailed outlie
 
 - [06 — Feature Engineering](docs/06_feature_engineering.md): calendar predictors, historical features, availability checks and leakage prevention.
 
+- [07 - Baseline Forecasting Models](docs/07_baseline_models.md)
+
 #### Upcoming Activities
 
 - [ ] Add outstanding quantitative outlier and promotional analysis results.
