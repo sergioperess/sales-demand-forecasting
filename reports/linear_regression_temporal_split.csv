@@ -1,0 +1,5 @@
+,Train,Validation
+initial_date,2016-07-17 00:00:00,2017-07-17 00:00:00
+final_date,2017-07-16 00:00:00,2017-07-31 00:00:00
+total_records,648648,26730
+observed_days,364,15
