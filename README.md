@@ -592,6 +592,10 @@ Completion and 180 minutes of study were reported by the author. Detailed outlie
 
 - [07 - Baseline Forecasting Models](docs/07_baseline_models.md)
 
+- [Linear Regression](docs/08_linear_regression.md)
+
+- [Random Forest](docs/09_random_forest.md)
+
 #### Upcoming Activities
 
 - [ ] Add outstanding quantitative outlier and promotional analysis results.

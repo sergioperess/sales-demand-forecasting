@@ -1,0 +1,19 @@
+Indicator,Result
+Best overall model by MAE,seasonal_naive
+Lowest MAE,67.2037
+Best overall model by RMSE,linear_history
+Lowest RMSE,238.2337
+Best linear regression model,linear_history
+Historical features gain (%),70.464
+Gain vs Seasonal Naive (%),-20.8009
+Family with highest WAPE,BOOKS
+Highest family WAPE (%),43259.0308
+Mean residual,-22.0211
+Model bias,Overestimation
+Underestimation (%),45.4059
+Overestimation (%),44.0217
+MAE — First 5 days,71.9378
+MAE — Last 5 days,89.3589
+Horizon error variation (%),24.2169
+Worst forecast horizon,14
+Horizon-error correlation,0.3148
