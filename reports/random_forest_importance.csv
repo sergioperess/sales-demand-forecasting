@@ -1,0 +1,109 @@
+feature,importance
+numerical__sales_lag_28,0.8276946793024149
+categorical__family_GROCERY I,0.09519864601992287
+numerical__onpromotion,0.03843822675268093
+categorical__family_BEVERAGES,0.008472890536890687
+categorical__month_1,0.005483171667228363
+categorical__store_nbr_44,0.003090666633320473
+categorical__day_of_week_6,0.002487999291291394
+categorical__family_PRODUCE,0.0023987762063071632
+categorical__month_12,0.0021804392610750446
+categorical__day_of_week_5,0.001797242496309919
+categorical__store_nbr_45,0.0016226452316592855
+categorical__family_CLEANING,0.0015027570165833544
+categorical__month_4,0.0009894206888758413
+categorical__month_2,0.0009704996600800771
+categorical__family_FROZEN FOODS,0.0009110500551686614
+categorical__month_8,0.0007463194423980667
+categorical__month_3,0.0007096674711518687
+categorical__day_of_week_2,0.0006623701731764141
+categorical__month_9,0.0006587423530670947
+categorical__store_nbr_47,0.0004262900337241354
+categorical__day_of_week_1,0.0004093679097853408
+categorical__store_nbr_3,0.0002938023073484493
+categorical__day_of_week_0,0.00027843677311241866
+categorical__month_7,0.00026497894127429307
+categorical__month_5,0.00022149478752736903
+categorical__family_BREAD/BAKERY,0.0002168171944409455
+categorical__family_DAIRY,0.0001792210589549533
+categorical__day_of_week_3,0.00011654199940829938
+categorical__store_nbr_26,0.00010675143833938143
+categorical__store_nbr_49,0.00010260078483847542
+categorical__month_11,0.0001015368587269474
+categorical__month_6,9.59206199188932e-05
+categorical__store_nbr_2,9.393876145641315e-05
+categorical__store_nbr_22,9.085665415560486e-05
+categorical__day_of_week_4,7.562681463637856e-05
+categorical__store_nbr_51,7.461493652826163e-05
+categorical__store_nbr_20,7.079570367073785e-05
+categorical__store_nbr_46,5.745898282772735e-05
+categorical__store_nbr_11,5.6585330431402104e-05
+categorical__store_nbr_25,5.4079926993329606e-05
+categorical__family_HOME CARE,4.9620254559157745e-05
+categorical__store_nbr_32,4.5922717558927606e-05
+categorical__store_nbr_7,4.4672380955074325e-05
+categorical__store_nbr_52,4.12670115306013e-05
+categorical__store_nbr_8,3.997844813728551e-05
+categorical__store_nbr_48,3.575169395052309e-05
+categorical__month_10,2.757212876300793e-05
+"categorical__family_LIQUOR,WINE,BEER",2.4162624408413158e-05
+categorical__store_nbr_24,2.367145096616498e-05
+categorical__family_PERSONAL CARE,2.3512973056650014e-05
+categorical__store_nbr_30,2.3216515931242372e-05
+categorical__store_nbr_50,2.245731210993304e-05
+categorical__store_nbr_36,1.9961975021204468e-05
+categorical__store_nbr_21,1.7623683514282565e-05
+categorical__store_nbr_9,1.6050264093105915e-05
+categorical__store_nbr_35,1.411672667490995e-05
+categorical__store_nbr_39,1.3984393348618465e-05
+categorical__family_MEATS,1.073648615384599e-05
+categorical__store_nbr_42,8.764978271457327e-06
+categorical__store_nbr_23,6.784761077349691e-06
+categorical__store_nbr_40,6.281609509732494e-06
+categorical__family_POULTRY,5.210596525518903e-06
+categorical__store_nbr_14,4.525974860192425e-06
+categorical__store_nbr_10,4.386018244179332e-06
+categorical__store_nbr_16,4.254600241390396e-06
+categorical__store_nbr_6,4.207900265903803e-06
+categorical__store_nbr_34,4.150995773109414e-06
+categorical__store_nbr_54,4.0457007636038765e-06
+categorical__family_HOME AND KITCHEN I,3.8310234205407095e-06
+categorical__store_nbr_28,3.701997793874248e-06
+categorical__store_nbr_37,3.628987236940507e-06
+categorical__store_nbr_43,3.365471245493728e-06
+categorical__store_nbr_18,3.1456626547051063e-06
+categorical__store_nbr_5,3.123913403292096e-06
+categorical__store_nbr_53,2.866611520758295e-06
+categorical__family_EGGS,2.8068094385191093e-06
+categorical__store_nbr_1,2.558444966100823e-06
+categorical__store_nbr_12,2.4538346811918983e-06
+categorical__store_nbr_38,2.4350196784427454e-06
+categorical__store_nbr_31,2.2058318561901645e-06
+categorical__store_nbr_29,2.0810364276652467e-06
+categorical__store_nbr_13,1.978057792077219e-06
+categorical__store_nbr_15,1.8599611443977993e-06
+categorical__store_nbr_41,1.4627640548014052e-06
+categorical__family_DELI,1.1462327849043278e-06
+categorical__store_nbr_33,9.623624924043185e-07
+categorical__store_nbr_19,7.148391585313296e-07
+categorical__store_nbr_4,6.540154450474427e-07
+categorical__family_GROCERY II,6.3535388651162e-07
+categorical__store_nbr_17,6.257953341144044e-07
+categorical__family_PREPARED FOODS,4.101775566657788e-07
+categorical__store_nbr_27,3.837661472655109e-07
+categorical__family_SEAFOOD,6.95443217856643e-08
+categorical__family_HOME AND KITCHEN II,6.055684151903156e-08
+categorical__family_SCHOOL AND OFFICE SUPPLIES,1.167474867942163e-08
+categorical__family_BOOKS,0.0
+categorical__family_CELEBRATION,0.0
+categorical__family_AUTOMOTIVE,0.0
+categorical__family_BABY CARE,0.0
+categorical__family_BEAUTY,0.0
+categorical__family_LADIESWEAR,0.0
+categorical__family_HOME APPLIANCES,0.0
+categorical__family_HARDWARE,0.0
+categorical__family_MAGAZINES,0.0
+categorical__family_PLAYERS AND ELECTRONICS,0.0
+categorical__family_LINGERIE,0.0
+categorical__family_PET SUPPLIES,0.0
+categorical__family_LAWN AND GARDEN,0.0
