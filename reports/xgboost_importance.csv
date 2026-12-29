@@ -1,0 +1,7 @@
+feature,importance
+sales_lag_28,0.6448725
+family,0.24305564
+store_nbr,0.051625412
+onpromotion,0.031794574
+day_of_week,0.018265761
+month,0.01038607

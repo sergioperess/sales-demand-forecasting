@@ -596,6 +596,8 @@ Completion and 180 minutes of study were reported by the author. Detailed outlie
 
 - [Random Forest](docs/09_random_forest.md)
 
+- [XGBoost Regression](docs/10_xgboost.md)
+
 #### Upcoming Activities
 
 - [ ] Add outstanding quantitative outlier and promotional analysis results.
