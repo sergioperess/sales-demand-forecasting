@@ -1,0 +1,5 @@
+model,folds,baseline_wins,win_rate_pct
+linear_history,3,1,33.33333333333333
+random_forest,3,2,66.66666666666666
+seasonal_naive,3,0,0.0
+xgboost,3,1,33.33333333333333

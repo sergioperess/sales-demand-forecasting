@@ -1,0 +1,5 @@
+Indicator,Model,Value
+Best Mean WAPE,random_forest,14.68072330552493
+Most Stable Model,xgboost,1.4955742125646645
+Best Worst-Case Performance,random_forest,16.66936985438696
+Best Pooled WAPE,random_forest,14.656468748630195
