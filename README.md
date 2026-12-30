@@ -598,6 +598,8 @@ Completion and 180 minutes of study were reported by the author. Detailed outlie
 
 - [XGBoost Regression](docs/10_xgboost.md)
 
+- [Hyperparameter Tuning](docs/12_hyperparameter_tuning.md)
+
 #### Upcoming Activities
 
 - [ ] Add outstanding quantitative outlier and promotional analysis results.
