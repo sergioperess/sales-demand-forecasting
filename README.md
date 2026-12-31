@@ -602,6 +602,8 @@ Completion and 180 minutes of study were reported by the author. Detailed outlie
 
 - [Model Evaluation and Error Diagnostics](docs/13_model_evaluation.md)
 
+- [Final Model Selection and Holdout Evaluation](docs/14_final_model_selection.md)
+
 #### Upcoming Activities
 
 - [ ] Add outstanding quantitative outlier and promotional analysis results.

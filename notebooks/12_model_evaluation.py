@@ -870,4 +870,3 @@ for filename, dataframe in artifacts.items():
         reports_path / filename,
         index=False
     )
-# %%
