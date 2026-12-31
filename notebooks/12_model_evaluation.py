@@ -618,3 +618,256 @@ for filename, dataframe in artifacts.items():
 
     print(f"Exported: {filename}")
 # %%
+
+pooled_metrics = model_evaluation[[
+    "model",
+    "MAE",
+    "RMSE",
+    "WAPE_pct",
+    "bias_pct"
+]].sort_values("WAPE_pct").copy()
+
+pooled_metrics["direction"] = np.select(
+    [
+        pooled_metrics["bias_pct"] > 0,
+        pooled_metrics["bias_pct"] < 0
+    ],
+    [
+        "Overforecast",
+        "Underforecast"
+    ],
+    default="Neutral"
+)
+
+display(pooled_metrics.round(4))
+# %%
+
+top_family = rf_family.loc[
+    rf_family["error_contribution_pct"].idxmax()
+]
+
+top_store = rf_store.loc[
+    rf_store["error_contribution_pct"].idxmax()
+]
+
+contribution_analysis = pd.DataFrame([
+    {
+        "dimension": "Family",
+        "segment": top_family["family"],
+        "absolute_error": top_family["absolute_error"],
+        "error_contribution_pct": top_family["error_contribution_pct"]
+    },
+    {
+        "dimension": "Store",
+        "segment": top_store["store_nbr"],
+        "absolute_error": top_store["absolute_error"],
+        "error_contribution_pct": top_store["error_contribution_pct"]
+    }
+])
+
+display(contribution_analysis.round(4))
+# %%
+
+horizon_results = horizon_performance.pivot(
+    index="horizon_day",
+    columns="model",
+    values="WAPE_pct"
+)
+
+display(horizon_results.round(4))
+
+horizon_summary = (
+    horizon_performance.groupby("model")
+    .agg(
+        best_WAPE_pct=("WAPE_pct", "min"),
+        worst_WAPE_pct=("WAPE_pct", "max"),
+        mean_daily_WAPE_pct=("WAPE_pct", "mean"),
+        std_daily_WAPE_pct=("WAPE_pct", "std")
+    )
+    .reset_index()
+)
+
+horizon_summary["best_day"] = (
+    horizon_summary["model"].map(
+        horizon_results.idxmin()
+    )
+)
+
+horizon_summary["worst_day"] = (
+    horizon_summary["model"].map(
+        horizon_results.idxmax()
+    )
+)
+
+display(horizon_summary.round(4))
+# %%
+
+horizon_results.plot(
+    figsize=(14, 6),
+    marker="o",
+    grid=True
+)
+
+plt.title("Forecast Error by Prediction Horizon")
+plt.xlabel("Forecast Horizon (Days)")
+plt.ylabel("WAPE (%)")
+plt.xticks(range(1, 16))
+plt.legend(title="Model")
+plt.tight_layout()
+plt.show()
+
+# %%
+
+daily_wape_analysis = granularity_comparison.copy()
+
+daily_wape_analysis["WAPE_reduction_pp"] = (
+    daily_wape_analysis["segment_WAPE_pct"]
+    - daily_wape_analysis["daily_WAPE_pct"]
+)
+
+daily_wape_analysis["WAPE_reduction_pct"] = (
+    daily_wape_analysis["WAPE_reduction_pp"]
+    / daily_wape_analysis["segment_WAPE_pct"].replace(0, np.nan)
+    * 100
+)
+
+display(daily_wape_analysis.round(4))
+# %%
+rf_family_comparison = family_comparison.copy()
+
+total_families = len(rf_family_comparison)
+
+rf_wins = (
+    rf_family_comparison["rf_error_reduction"] > 0
+).sum()
+
+rf_losses = (
+    rf_family_comparison["rf_error_reduction"] < 0
+).sum()
+
+rf_ties = (
+    rf_family_comparison["rf_error_reduction"] == 0
+).sum()
+
+family_win_summary = pd.DataFrame([{
+    "total_families": total_families,
+    "rf_wins": rf_wins,
+    "rf_losses": rf_losses,
+    "rf_ties": rf_ties,
+    "rf_win_rate_pct": rf_wins / total_families * 100,
+    "total_absolute_error_reduction": (
+        rf_family_comparison["rf_error_reduction"].sum()
+    )
+}])
+
+display(family_win_summary.round(4))
+# %%
+display(
+    rf_family_comparison.nlargest(
+        5, "rf_error_reduction"
+    )[[
+        "seasonal_naive",
+        "random_forest",
+        "rf_error_reduction",
+        "rf_gain_pct"
+    ]].round(4)
+)
+# %%
+
+display(
+    rf_family_comparison.nsmallest(
+        5, "rf_error_reduction"
+    )[[
+        "seasonal_naive",
+        "random_forest",
+        "rf_error_reduction",
+        "rf_gain_pct"
+    ]].round(4)
+)
+# %%
+
+diagnostic_results = pd.DataFrame([
+    {
+        "Diagnostic": "Pooled MAE and RMSE by model",
+        "Result": "; ".join(
+            f"{r.model}: MAE={r.MAE:.4f}, RMSE={r.RMSE:.4f}"
+            for r in pooled_metrics.itertuples(index=False)
+        )
+    },
+    {
+        "Diagnostic": "Signed bias by model",
+        "Result": "; ".join(
+            f"{r.model}: {r.bias_pct:+.4f}%"
+            for r in pooled_metrics.itertuples(index=False)
+        )
+    },
+    {
+        "Diagnostic": "Largest family error contribution",
+        "Result": (
+            f"{top_family['family']}: "
+            f"{top_family['error_contribution_pct']:.4f}%"
+        )
+    },
+    {
+        "Diagnostic": "Largest store error contribution",
+        "Result": (
+            f"Store {top_store['store_nbr']}: "
+            f"{top_store['error_contribution_pct']:.4f}%"
+        )
+    },
+    {
+        "Diagnostic": "Error by forecast horizon (days 1-15)",
+        "Result": "; ".join(
+            f"{r.model}: "
+            f"Best day {int(r.best_day)} "
+            f"({r.best_WAPE_pct:.4f}%), "
+            f"Worst day {int(r.worst_day)} "
+            f"({r.worst_WAPE_pct:.4f}%)"
+            for r in horizon_summary.itertuples(index=False)
+        )
+    },
+    {
+        "Diagnostic": "Daily aggregated WAPE",
+        "Result": "; ".join(
+            f"{r.model}: {r.daily_WAPE_pct:.4f}%"
+            for r in daily_wape_analysis.itertuples(index=False)
+        )
+    },
+    {
+        "Diagnostic": (
+            "Paired family-level RF vs Seasonal Naive improvement"
+        ),
+        "Result": (
+            f"RF wins: {rf_wins}/{total_families} families "
+            f"({rf_wins / total_families * 100:.2f}%); "
+            f"Losses: {rf_losses}; "
+            f"Ties: {rf_ties}; "
+            f"Absolute error reduction: "
+            f"{rf_family_comparison['rf_error_reduction'].sum():,.2f}"
+        )
+    }
+])
+
+display(diagnostic_results)
+# %%
+print(diagnostic_results.to_string(index=False))
+# %%
+from pathlib import Path
+
+reports_path = Path("../reports")
+reports_path.mkdir(parents=True, exist_ok=True)
+
+artifacts = {
+    "model_diagnostic_results.csv": diagnostic_results,
+    "model_pooled_metrics.csv": pooled_metrics,
+    "model_horizon_summary.csv": horizon_summary,
+    "model_family_win_summary.csv": family_win_summary,
+    "model_daily_wape_analysis.csv": daily_wape_analysis
+}
+
+for filename, dataframe in artifacts.items():
+    dataframe.to_csv(
+        reports_path / filename,
+        index=False
+    )
+# %%

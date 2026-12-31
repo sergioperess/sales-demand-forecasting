@@ -1,0 +1,8 @@
+Diagnostic,Result
+Pooled MAE and RMSE by model,"random_forest: MAE=70.2698, RMSE=251.5586; xgboost: MAE=75.3186, RMSE=265.3721; seasonal_naive: MAE=77.6002, RMSE=310.8435; linear_history: MAE=93.8476, RMSE=289.8439"
+Signed bias by model,random_forest: +1.9918%; xgboost: +1.8394%; seasonal_naive: -0.7320%; linear_history: +5.1841%
+Largest family error contribution,GROCERY I: 24.2221%
+Largest store error contribution,Store 44: 3.6568%
+Error by forecast horizon (days 1-15),"linear_history: Best day 4 (16.1391%), Worst day 7 (22.2232%); random_forest: Best day 8 (11.8068%), Worst day 2 (19.7980%); seasonal_naive: Best day 8 (12.9482%), Worst day 2 (22.7992%); xgboost: Best day 8 (13.1974%), Worst day 2 (20.0839%)"
+Daily aggregated WAPE,random_forest: 5.4060%; xgboost: 5.4192%; seasonal_naive: 7.7233%; linear_history: 7.4361%
+Paired family-level RF vs Seasonal Naive improvement,"RF wins: 12/33 families (36.36%); Losses: 21; Ties: 0; Absolute error reduction: 587,827.19"

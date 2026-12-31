@@ -36,14 +36,16 @@ Random Forest won two of three folds against Seasonal Naive; XGBoost and Linear 
 
 | Diagnostic | Result |
 |---|---|
-| Pooled MAE and RMSE by model | Pending |
-| Signed bias by model | Pending |
+| Pooled MAE and RMSE by model | Random Forest: MAE=70.2698, RMSE=251.5586; XGBoost: MAE=75.3186, RMSE=265.3721; Seasonal Naive: MAE=77.6002, RMSE=310.8435; Linear History: MAE=93.8476, RMSE=289.8439 |
+| Signed bias by model | Random Forest: +1.9918%; XGBoost: +1.8394%; Seasonal Naive: -0.7320%; Linear History: +5.1841% |
 | Largest family error contribution | GROCERY I: 24.2221% |
 | Largest store error contribution | Store 44: 3.6568% |
-| Error by forecast horizon (days 1-15) | Pending |
-| Daily aggregated WAPE | Pending |
-| Paired family-level RF vs Seasonal Naive improvement | Pending |
+| Error by forecast horizon (days 1-15) | Random Forest: best day 8 (11.8068%), worst day 2 (19.7980%); XGBoost: best day 8 (13.1974%), worst day 2 (20.0839%); Seasonal Naive: best day 8 (12.9482%), worst day 2 (22.7992%); Linear History: best day 4 (16.1391%), worst day 7 (22.2232%) |
+| Daily aggregated WAPE | Random Forest: 5.4060%; XGBoost: 5.4192%; Seasonal Naive: 7.7233%; Linear History: 7.4361% |
+| Paired family-level RF vs Seasonal Naive improvement | 12/33 wins (36.36%); 21 losses; 0 ties; net absolute error reduction 587,827.19 |
 | Tuned model comparison | RF best mean WAPE 14.533614%; XGBoost best 15.905890%; equivalent segment diagnostics pending |
+
+Random Forest leads pooled MAE, RMSE and WAPE. Seasonal Naive has the smallest absolute bias. Three models share the best horizon day 8 and worst day 2; this suggests shared period effects, not a proven cause or monotonic horizon trend. Daily aggregation lowers WAPE through cancellation, not improved individual forecasts. Random Forest wins only 12 families but reduces net absolute error by 587,827.19 across all families; the magnitude of gains matters more than win count. A hybrid strategy would require independent temporal validation.
 
 For families and stores, retain total actual volume, absolute error, WAPE, bias, and share of model-wide absolute error. Interpret zero-volume groups using absolute errors rather than percentage metrics. A small-volume group can have very high WAPE without being a major contributor to the total error.
 
@@ -86,6 +88,8 @@ Primary criterion: mean fold WAPE on identical validation windows, with pooled W
 - `reports/model_store_bias_analysis.csv`
 
 These are planned output paths, not verified local files. Existing Lesson 11 and 12 artifacts must be preserved.
+
+Additional diagnostic exports: `model_diagnostic_results.csv`, `model_pooled_metrics.csv`, `model_horizon_summary.csv`, `model_family_win_summary.csv`, `model_daily_wape_analysis.csv` (under `reports/`). Results reported on 2026-12-31; local files and raw predictions were not independently audited.
 
 ## References
 
