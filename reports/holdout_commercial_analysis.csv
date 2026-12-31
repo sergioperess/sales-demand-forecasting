@@ -1,0 +1,9 @@
+Indicator,Result,Unit
+Random Forest holdout WAPE,16.872299371769746,%
+Seasonal Naive holdout WAPE,21.218117346503423,%
+Gain vs baseline,20.481637950078703,%
+Final MAE,78.480638549454,Sales units
+Final RMSE,272.0591018811605,Sales units
+Final signed bias,-0.8494550823330984,%
+Training time,12.687271228331761,Minutes
+Forecasted records,26730.0,Records
