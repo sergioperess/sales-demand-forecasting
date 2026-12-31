@@ -35,8 +35,18 @@ selected_rf = eligible_models.loc[
 ]
 
 display(selected_rf)
+
 # %%
-%run ../src/final_holdout.py --audit
+import subprocess
+import sys
+from pathlib import Path
+
+script_path = Path("../src/final_holdout.py").resolve()
+
+subprocess.run(
+    [sys.executable, str(script_path), "--audit"],
+    check=True
+)
 # %%
 
 # Treinamento final e avaliação no holdout
@@ -54,7 +64,10 @@ final_rf = RandomForestRegressor(
     n_jobs=2
 )
 # %%
-%run ../src/final_holdout.py --confirm
+subprocess.run(
+    [sys.executable, str(script_path), "--confirm"],
+    check=True
+)
 
 # %%
 
